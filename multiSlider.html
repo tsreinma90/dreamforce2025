@@ -1,0 +1,49 @@
+<template>
+    <div class="slider-container">
+        <template if:false={hideLabel}>
+            <label class="slider-label">
+                <template if:false={displayTime}>
+                    <span>Multi-Knob Slider</span>
+                </template>
+                <template if:true={displayTime}>
+                    <span>Select Your Shift</span>
+                </template>
+                <span class="slider-range-label">
+                    <template if:true={displayTime}>
+                        5:00 AM – 12:00 PM
+                    </template>
+                    <template if:false={displayTime}>
+                        0 – 100
+                    </template>
+                </span>
+            </label>
+        </template>
+
+        <div class="slider">
+            <div class="slider-track">
+                <template for:each={rangeStyles} for:item="rangeStyle">
+                    <div key={rangeStyle.id} class="slider-range" style={rangeStyle.style}></div>
+                </template>
+
+                <template for:each={knobs} for:item="knob" for:index="knobIndex">
+                    <input
+                        key={knob.index}
+                        type="range"
+                        class="knob"
+                        min="0"
+                        max="100"
+                        value={knob.value}
+                        data-index={knob.index}
+                        oninput={handleKnobChange}
+                    />
+                </template>
+            </div>
+
+            <div class="slider-values">
+                <template for:each={knobLabels} for:item="label" for:index="i">
+                    <span key={index}>{label}</span>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

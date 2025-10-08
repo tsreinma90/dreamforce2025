@@ -1,0 +1,129 @@
+<template>
+  <section class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-inner">
+        <h1 class="brand">Volunteer</h1>
+        <p class="tagline">Browse upcoming opportunities and sign up to get involved!</p>
+      </div>
+    </div>
+
+    <!-- 1. Initiatives (Events) -->
+    <div class="section">
+      <div class="section-head">
+        <h2 class="section-title">Upcoming Events</h2>
+
+        <!-- Breadcrumbs -->
+        <template if:true={breadcrumbs.length}>
+          <div class="crumbs">
+            <template for:each={breadcrumbs} for:item="b">
+              <span key={b.id} class="crumb-wrap">
+                <span class="crumb" data-id={b.id} onclick={onCrumbClick}>{b.label}</span>
+                <template if:true={b.showArrow}>
+                  <span class="sep">/</span>
+                </template>
+              </span>
+            </template>
+          </div>
+        </template>
+      </div>
+
+      <!-- Event cards -->
+      <template if:true={initiatives.length}>
+        <div class="grid">
+          <template for:each={initiatives} for:item="i">
+            <article key={i.id} class="card hoverable" data-id={i.id} onclick={selectInitiative}>
+              <div class="card-title">{i.name}</div>
+              <template if:true={i.dateRange}>
+                <div class="card-sub">{i.dateRange}</div>
+              </template>
+              <div class="card-foot">View positions</div>
+            </article>
+          </template>
+        </div>
+      </template>
+      <template if:false={initiatives.length}>
+        <div class="empty">No events yet.</div>
+      </template>
+    </div>
+
+    <!-- 2. Positions -->
+    <template if:true={positions.length}>
+      <div class="section">
+        <div class="section-head">
+          <h2 class="section-title subtle">Positions</h2>
+          <button class="link" onclick={backToEvents}>Back to events</button>
+        </div>
+        <div class="grid">
+          <template for:each={positions} for:item="p">
+            <article key={p.id} class="card hoverable" data-id={p.id} onclick={selectPosition}>
+              <div class="card-title">{p.name}</div>
+              <div class="card-foot">View shifts</div>
+            </article>
+          </template>
+        </div>
+      </div>
+    </template>
+
+    <!-- 3. Shifts -->
+    <template if:true={shifts.length}>
+      <div class="section">
+        <div class="section-head">
+          <h2 class="section-title subtle">Shifts</h2>
+          <button class="link" onclick={backToPositions}>Back to positions</button>
+        </div>
+        <div class="grid">
+          <template for:each={shifts} for:item="s">
+            <article key={s.id} class="card hoverable">
+              <div class="card-title">{s.displayTitle}</div>
+              <div class="card-sub subtle">{s.name}</div>
+
+              <div class="card-body">
+                <div class="row">
+                  <span class="label">Date</span>
+                  <span>{s.dateText}</span>
+                </div>
+                <div class="row">
+                  <span class="label">Time</span>
+                  <span>{s.timeText}</span>
+                </div>
+                <div class="row">
+                  <span class="label">Capacity</span>
+                  <span>{s.capText}</span>
+                </div>
+                <div class="capbar">
+                  <div class="capbar-fill" style={s.fillStyle}></div>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button class="btn" data-id={s.id} data-name={s.name} onclick={openSignup}>Sign Up</button>
+              </div>
+            </article>
+          </template>
+        </div>
+      </div>
+    </template>
+
+    <!-- SIGNUP MODAL -->
+    <template if:true={showModal}>
+      <section class="modal-backdrop" onclick={closeIfBackdrop}>
+        <div class="modal" onclick={stop}>
+          <h3 class="modal-title">Sign up for {selectedShiftName}</h3>
+          <div class="form">
+            <lightning-input label="First name" value={form.first} onchange={onInput} data-field="first"></lightning-input>
+            <lightning-input label="Last name" value={form.last} onchange={onInput} data-field="last"></lightning-input>
+            <lightning-input label="Email" type="email" value={form.email} onchange={onInput} data-field="email"></lightning-input>
+          </div>
+          <div class="modal-actions">
+            <button class="ghost" onclick={closeModal}>Cancel</button>
+            <button class="btn" onclick={submitSignup} disabled={saving}>
+              <template if:true={saving}>Submitting…</template>
+              <template if:false={saving}>Submit</template>
+            </button>
+          </div>
+        </div>
+      </section>
+    </template>
+  </section>
+</template>

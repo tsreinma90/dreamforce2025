@@ -1,0 +1,50 @@
+<template>
+    <template if:true={isModalOpen}>
+        <section class="custom-modal slds-backdrop slds-backdrop_open">
+            <div class="custom-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-modal__title slds-hyphenate">Apply for this Position</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-input label="First Name" data-field="firstName" value={firstName} onchange={handleInput}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-input label="Last Name" data-field="lastName" value={lastName} onchange={handleInput}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-input label="Email" data-field="email" value={email} onchange={handleInput}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-input label="Phone" data-field="phone" value={phone} onchange={handleInput}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-textarea label="Application Summary" data-field="summary" value={summary} onchange={handleInput}></lightning-textarea>
+                    </div>
+                    </div>
+
+                    <template if:true={showScheduler}>
+                        <br/>
+                        
+                        <lightning-input
+                            type="checkbox"
+                            label="Enable Shift Selection"
+                            onchange={handleCheckboxChange}>
+                        </lightning-input>
+
+                        <br/> 
+                        <template if:true={showShiftSelector}>
+                            <c-multi-slider number-of-knobs="2" display-time="true"></c-multi-slider>
+                        </template>
+                    </template>
+
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning-button variant="neutral" label="Cancel" onclick={handleCancel}></lightning-button>
+                <lightning-button variant="brand" label="Submit" class="slds-m-left_small" onclick={handleSubmit}></lightning-button>
+            </footer>
+            </div>
+        </section>
+    </template>
+  </template>
